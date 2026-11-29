@@ -127,7 +127,7 @@
       if (b) { b.textContent = l.is_open ? "Place a bid" : "Bidding closed"; b.disabled = !l.is_open; b.style.cursor = l.is_open ? "pointer" : "default"; }
     }
     const notice = document.querySelector(".notice");
-    if (notice && closesAt) notice.innerHTML = `<small>How to bid</small>Bidding is live. Tap “Place a bid” on any lot. Bidding closes ${closesAt.toLocaleString("en-US", { timeZone: "America/New_York", weekday: "long", hour: "numeric", minute: "2-digit" })} ET.`;
+    if (notice && closesAt) notice.innerHTML = `<small>How to bid</small>Bidding is live. Tap “Place a bid” on any lot. Bidding closes ${closesAt.toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "long", hour: "numeric", minute: "2-digit" })} PT.`;
     if (activeLot) fillModal();
   }
 
