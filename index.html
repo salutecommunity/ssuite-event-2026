@@ -171,7 +171,7 @@
 <p class="micro" id="employer-match-title">EMPLOYER MATCHING</p>
 <h3>Your gift may go twice as far.</h3>
 <p>SALUTE Foundation is listed in employer matching-gift databases. After donating, search for <strong>SALUTE Foundation</strong> in your employer’s matching portal and submit your donation receipt. Eligibility and match amounts are determined by your employer.</p>
-<p class="matching-details"><strong>EIN 92-2955808</strong><span>12 East 49th Street, 11th Floor, New York, NY 10017</span></p>
+<p class="matching-details"><strong>EIN 92-2955808</strong></p>
 <button class="button button-outline matching-copy" id="copy-matching-details" type="button">Copy matching details</button>
 <p aria-live="polite" class="fineprint matching-status" hidden="" id="matching-status" role="status"></p>
 </section>
@@ -262,7 +262,7 @@ document.querySelectorAll('.segmented button').forEach(b=>b.addEventListener('cl
 document.querySelectorAll('.amounts button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.amounts button').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});b.classList.add('selected');b.setAttribute('aria-pressed','true');customAmount.value='';updateGift()}));
 customAmount.addEventListener('input',()=>{document.querySelectorAll('.amounts button').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});updateGift()});
 document.querySelector('#donation-form').addEventListener('submit',e=>{e.preventDefault();if(window.SSuiteDonation?.enabled()){window.SSuiteDonation.submit(e.currentTarget);return}if(amount<1)return notify('Please choose a gift amount.');notify('Preview only — no donation, payment, or receipt was recorded.')});
-document.querySelector('#copy-matching-details').addEventListener('click',async()=>{const details='SALUTE Foundation\nEIN: 92-2955808\n12 East 49th Street, 11th Floor\nNew York, NY 10017',ok=await copyText(details),status=document.querySelector('#matching-status');status.textContent=ok?'Matching details copied. Open your employer’s matching-gift portal and search for SALUTE Foundation.':'Copy unavailable. Please select and copy the organization details above.';status.hidden=false;notify(ok?'Matching details copied.':'Copy unavailable — organization details remain visible.');});
+document.querySelector('#copy-matching-details').addEventListener('click',async()=>{const details='SALUTE Foundation\nEIN: 92-2955808',ok=await copyText(details),status=document.querySelector('#matching-status');status.textContent=ok?'Matching details copied. Open your employer’s matching-gift portal and search for SALUTE Foundation.':'Copy unavailable. Please select and copy the organization details above.';status.hidden=false;notify(ok?'Matching details copied.':'Copy unavailable — organization details remain visible.');});
 const dialog=document.querySelector('#form-dialog');document.querySelectorAll('[data-modal="submission"]').forEach(b=>b.addEventListener('click',()=>dialog.showModal()));document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.querySelector('form').addEventListener('submit',e=>{if(window.SSuiteAuction?.enabled()){e.preventDefault();window.SSuiteAuction.submit(e.currentTarget);return}setTimeout(()=>notify('Preview only — no auction submission was sent or saved.'),50)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 </script>
